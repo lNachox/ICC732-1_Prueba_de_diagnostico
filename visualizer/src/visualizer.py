@@ -19,7 +19,7 @@ def run():
             counter[word] += 1
 
         print("\033c", end="")
-        print("📊 Top palabras:\n")
+        print("Top palabras:\n")
 
         for word, count in counter.most_common(TOP_N):
             print(f"{word}: {count}")
