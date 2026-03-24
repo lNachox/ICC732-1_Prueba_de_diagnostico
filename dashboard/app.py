@@ -24,17 +24,17 @@ st.markdown("""
 
 st.title("Identificador de palabras más utilizadas en GitHub")
 
-# Contador en memoria
+# Contador
 counter = Counter()
 
 # Control desde sidebar
 TOP_N = st.sidebar.slider("Top N palabras", 5, 25, 10)
 
-# Placeholder para actualizar en vivo
+# Placeholder para actualizar al momento
 placeholder = st.empty()
 
 while True:
-    # Consumir palabra desde Redis
+    # Consumir palabras desde Redis
     word = r.rpop("words")
 
     if word:
