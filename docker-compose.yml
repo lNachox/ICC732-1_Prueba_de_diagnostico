@@ -1,0 +1,30 @@
+version: '3.9'
+
+services:
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+  miner:
+    build: ./miner
+    container_name: miner
+    depends_on:
+      - redis
+    restart: always
+
+  visualizer:
+    build: ./visualizer
+    container_name: visualizer
+    depends_on:
+      - redis
+    restart: always
+
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "8501:8501"
+    depends_on:
+      - redis
+    restart: always
