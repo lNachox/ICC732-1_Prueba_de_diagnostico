@@ -1,6 +1,6 @@
 # Recolector de Datos de GitHub
 
-## Ejecutar
+## Ejecutar en terminal
 docker-compose up --build
 
 ## Dashboard
@@ -10,10 +10,10 @@ Local URL: http://localhost:8501
 Miner → Redis → Visualizer → Dashboard
 
 ## Decisiones
-- Redis para streaming simple
+- Redis para hacer un streaming simple
 - Regex para parsing ligero
 - Docker para portabilidad
 
 ## Supuestos
-- No se clonan repos completos (optimización)
+- No se clonan repos completos (para una mejor optimización de búsqueda)
 - Se analiza contenido parcial
